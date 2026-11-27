@@ -38,3 +38,158 @@
 .lang-java {
   background-color: #b07219;
 }
+
+.portfolio-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Small pills for tech stacks and skills */
+.tag {
+  padding: 0.15em 0.6em;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.lang-python {
+  background-color: #3572a5;
+}
+
+.project-details {
+  padding-left: 1.2rem;
+}
+
+.project-details li + li {
+  margin-top: 0.25rem;
+}
+
+.course-list {
+  columns: 2 18rem;
+  column-gap: 2rem;
+}
+
+/* --- PDF export (print) ---------------------------------------------- */
+
+/*
+ * Keeps the on-screen layout (photo beside the intro, two cards per row)
+ * but prints black on white. Zero page margins leave the browser no room
+ * for its own date/title/URL header and footer; padding on <main> spaces
+ * the content instead, repeated on every page by box-decoration-break.
+ */
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  * {
+    /* Shadows duplicate text in the PDF's selectable text layer */
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Bootstrap sizes in rem, so this scales the whole page down to fit paper */
+  html {
+    font-size: 12px;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  .portfolio-photo {
+    width: 130px;
+    height: 130px;
+    border-color: #999;
+  }
+
+  body::before,
+  .container-fluid > .my-4 {
+    display: none !important;
+  }
+
+  /* Print the page contents even if the display toggle has hidden them */
+  main.page-section.d-none {
+    display: block !important;
+  }
+
+  .container-fluid {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* .text-bg-dark and .blur set colors with !important, so match their specificity */
+  body.text-bg-dark,
+  main.blur,
+  .project-card {
+    color: #000 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  main.blur {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0.5in !important;
+    border-radius: 0 !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .project-card {
+    border-color: #999;
+    break-inside: avoid;
+  }
+
+  .text-white-50 {
+    color: #555 !important;
+  }
+
+  .tag {
+    border-color: #999;
+    background: none;
+  }
+
+  .project-card .btn {
+    color: #000;
+    border-color: #555;
+  }
+
+  .lang-dot {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Paper is narrower than Bootstrap's md breakpoint, so restore the md layout */
+  main section[aria-label="Introduction"] > .col-md {
+    flex: 1 0 0%;
+    text-align: start !important;
+  }
+
+  /* Grid fragments across pages cleanly where flex rows don't */
+  main section .row:not([aria-label]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  main section .row:not([aria-label]) > [class*="col-"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+
+  main section .row:not([aria-label]) > .col-12 {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+}

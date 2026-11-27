@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vasilios Nicholas's Portfolio</title>
   <meta name="author" content="Vasilios Nicholas" />
-  <meta name="description" content="Pinned software projects by Vasilios Nicholas" />
+  <meta name="description" content="Projects, skills, and coursework of Vasilios Nicholas" />
   <link rel="icon" type="image/x-icon" href="images/VN_icon.png" />
   <!-- Google fonts-->
   <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
@@ -24,7 +24,8 @@
 
 <body class="min-vh-100 text-center justify-content-center text-bg-dark">
   <div class="container-fluid d-flex w-100 min-vh-100 mx-auto align-content-center flex-column">
-    <header class="w-100 p-3 mb-auto rounded-4 bg-body-extra-clean bg-opacity-30 border-3 blur page-section mt-2">
+    <header
+      class="w-100 p-3 mb-auto rounded-4 bg-body-extra-clean bg-opacity-30 border-3 blur page-section mt-2 d-print-none">
       <!--navbar-->
       <div class="w-100">
         <h3 class="float-md-start mb-0 fw-semibold">Vasilios Nicholas</h3>
@@ -46,55 +47,246 @@
 
     <main
       class="col-12 col-xl-10 p-4 mb-auto mx-auto rounded-4 bg-body-extra-clean bg-opacity-25 border-3 blur page-section">
-      <h1 class="fw-bold mb-2">Portfolio</h1>
-      <p class="lead mb-4">
-        A few projects I've built, also available on my
-        <a class="text-white-50" href="https://github.com/vasiliosnicholas">GitHub</a>.
-      </p>
+      <section class="row align-items-center justify-content-center g-4 mb-4" aria-label="Introduction">
+        <div class="col-auto">
+          <img class="rounded-circle portfolio-photo" id="profile-picture" src="./images/profile_photo.png"
+            alt="Professional Headshot of Vasilios" />
+        </div>
+        <div class="col-md text-md-start">
+          <h1 class="fw-bold mb-1">Portfolio</h1>
+          <p class="lead mb-2">MSCS Align Student at Northeastern University</p>
+          <p class="mb-0">
+            Aspiring software engineer bringing experience from multiple healthcare roles to building
+            full-stack web applications. Here are a few projects I've built and worked on. My code is also on
+            <a class="text-white-50" href="https://github.com/vasiliosnicholas">GitHub</a>.
+          </p>
+          <button type="button" id="export-pdf" class="btn btn-outline-light btn-sm fw-bold mt-3 d-print-none">
+            Download PDF
+          </button>
+        </div>
+      </section>
 
-      <section class="text-start" aria-label="Pinned projects">
+      <h2 class="fw-bold mb-3">Projects</h2>
+      <section class="text-start" aria-label="Projects">
         <div class="row g-3">
-          <div class="col-md-6 col-xl-4">
+          <div class="col-md-6">
             <article class="project-card h-100 p-3 rounded-3 d-flex flex-column">
-              <h2 class="h4 fw-bold mb-1">NavHealth</h2>
-              <p class="small text-white-50 mb-2">With Aryan Yadav &middot; CS5610 Web Development</p>
-              <p class="flex-grow-1">A full-stack application for aggregating patient-centered information about
-                health-systems near their location.</p>
-              <p class="small mb-3"><span class="lang-dot lang-javascript"></span>JavaScript</p>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-outline-light btn-sm fw-bold flash-seq"
-                  href="https://github.com/vasiliosnicholas/NavHealth">View on GitHub</a>
-                <a class="btn btn-outline-light btn-sm fw-bold flash-seq" href="https://navhealth.onrender.com/">Live
-                  Demo</a>
+              <h3 class="h4 fw-bold mb-1">Pupillometry Filtering Package</h3>
+              <p class="small text-white-50 mb-2">Northeastern SATH Lab &amp; Massachusetts General Hospital &middot;
+                Jan 2026 &ndash; Present</p>
+              <p>An open-source Python package that detects and filters blink artifacts from raw pupillometry
+                recordings, so clinical researchers can study pupil kinematics as a biomarker of circadian health.</p>
+              <ul class="small project-details">
+                <li>Implemented the blink-filtering algorithm and validated it against manually labeled data to confirm
+                  the physiological signal is preserved.</li>
+                <li>Scaled it to clean 840+ study signals, cutting the remaining manual cleaning time to under 2 hours.
+                </li>
+                <li>Evaluated linear and non-linear regression models with goodness-of-fit metrics to quantify pupil
+                  kinematics.</li>
+                <li>Designed the API and documentation for clinical researchers, and am building a Svelte web app for
+                  cleaning and viewing their data.</li>
+                <li>Presented the algorithm at the Khoury Master&rsquo;s Research Symposium on April 14, 2026.</li>
+              </ul>
+              <div class="mt-auto">
+                <p class="small mb-2"><span class="lang-dot lang-python"></span>Python</p>
+                <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-3">
+                  <li class="tag">NumPy</li>
+                  <li class="tag">SciPy</li>
+                  <li class="tag">Pandas</li>
+                  <li class="tag">Matplotlib</li>
+                  <li class="tag">Svelte</li>
+                  <li class="tag">TypeScript</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-outline-light btn-sm fw-bold" href="./images/RA_poster_Final.pdf">View Poster</a>
+                </div>
               </div>
             </article>
           </div>
-          <div class="col-md-6 col-xl-4">
+          <div class="col-md-6">
             <article class="project-card h-100 p-3 rounded-3 d-flex flex-column">
-              <h2 class="h4 fw-bold mb-1">Agility</h2>
-              <p class="small text-white-50 mb-2">With Aryan Yadav &middot; CS5610 Web Development</p>
-              <p class="flex-grow-1">Agile-based project management, simplified.</p>
-              <p class="small mb-3"><span class="lang-dot lang-typescript"></span>TypeScript</p>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-outline-light btn-sm fw-bold flash-seq"
-                  href="https://github.com/vasiliosnicholas/Agility">View on GitHub</a>
-                <a class="btn btn-outline-light btn-sm fw-bold flash-seq" href="https://agility-9mgz.onrender.com/">Live
-                  Demo</a>
+              <h3 class="h4 fw-bold mb-1">Agility</h3>
+              <p class="small text-white-50 mb-2">With Aryan Yadav &middot; CS5610 Web Development &middot; Jul &ndash;
+                Aug 2026</p>
+              <p>An Agile project management platform. I built its authentication and team-management stack, deployed on
+                Render with MongoDB Atlas.</p>
+              <ul class="small project-details">
+                <li>Implemented session-based authentication with Passport Local and bcrypt, with role-based route
+                  guards across the REST API and single-page app.</li>
+                <li>Developed the team management, ticket assignment, and profile CRUD flows with form validation.</li>
+                <li>Built a custom React hook that adds grid-based arrow-key navigation to every page, using ARIA row
+                  and group roles so screen readers announce the layout.</li>
+              </ul>
+              <div class="mt-auto">
+                <p class="small mb-2"><span class="lang-dot lang-typescript"></span>TypeScript</p>
+                <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-3">
+                  <li class="tag">React</li>
+                  <li class="tag">Node.js</li>
+                  <li class="tag">Express</li>
+                  <li class="tag">MongoDB</li>
+                  <li class="tag">Passport</li>
+                  <li class="tag">bcrypt</li>
+                  <li class="tag">Vite</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-outline-light btn-sm fw-bold"
+                    href="https://github.com/vasiliosnicholas/Agility">View on GitHub</a>
+                  <a class="btn btn-outline-light btn-sm fw-bold" href="https://agility-9mgz.onrender.com/">Live
+                    Demo</a>
+                </div>
               </div>
             </article>
           </div>
-          <div class="col-md-6 col-xl-4">
+          <div class="col-md-6">
             <article class="project-card h-100 p-3 rounded-3 d-flex flex-column">
-              <h2 class="h4 fw-bold mb-1">Adventure Game</h2>
-              <p class="small text-white-50 mb-2">With Joseph Sikowitz &middot; CS5004 Object Oriented Design</p>
-              <p class="flex-grow-1">A text- and GUI-based adventure game that loads game files from JSON and lets
-                players save and load their progress.</p>
-              <p class="small mb-3"><span class="lang-dot lang-java"></span>Java</p>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-outline-light btn-sm fw-bold flash-seq"
-                  href="https://github.com/joseph-sikowitz/adventure-game">View on GitHub</a>
+              <h3 class="h4 fw-bold mb-1">NavHealth</h3>
+              <p class="small text-white-50 mb-2">With Aryan Yadav &middot; CS5610 Web Development &middot; Jun &ndash;
+                Jul 2026</p>
+              <p>A search engine that surfaces healthcare facilities by service, insurance accepted, and distance. I
+                built its reviews subsystem.</p>
+              <ul class="small project-details">
+                <li>Implemented a REST API with full CRUD over a MongoDB reviews collection, sortable by recency,
+                  rating, or popularity.</li>
+                <li>Rendered the review interfaces client-side with vanilla JavaScript fetch calls.</li>
+                <li>Worked over a database seeded from Massachusetts facility profile datasets.</li>
+              </ul>
+              <div class="mt-auto">
+                <p class="small mb-2"><span class="lang-dot lang-javascript"></span>JavaScript</p>
+                <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-3">
+                  <li class="tag">Node.js</li>
+                  <li class="tag">Express</li>
+                  <li class="tag">MongoDB</li>
+                  <li class="tag">REST API</li>
+                  <li class="tag">Jest</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-outline-light btn-sm fw-bold"
+                    href="https://github.com/vasiliosnicholas/NavHealth">View on GitHub</a>
+                  <a class="btn btn-outline-light btn-sm fw-bold" href="https://navhealth.onrender.com/">Live Demo</a>
+                </div>
               </div>
             </article>
+          </div>
+          <div class="col-md-6">
+            <article class="project-card h-100 p-3 rounded-3 d-flex flex-column">
+              <h3 class="h4 fw-bold mb-1">Adventure Game</h3>
+              <p class="small text-white-50 mb-2">With Joseph Sikowitz &middot; CS5004 Object-Oriented Design &middot;
+                Nov &ndash; Dec 2025</p>
+              <p>A text- and GUI-based adventure game that loads game files from JSON and lets players save and load
+                their progress.</p>
+              <ul class="small project-details">
+                <li>Designed it with Model-View-Controller architecture and SOLID principles, using a single controller
+                  for both the text and Swing GUI views.</li>
+                <li>Modeled the class hierarchy in UML before implementation, designing for readability and
+                  extensibility.</li>
+                <li>Wrote JUnit tests covering the model and controller modules.</li>
+              </ul>
+              <div class="mt-auto">
+                <p class="small mb-2"><span class="lang-dot lang-java"></span>Java</p>
+                <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-3">
+                  <li class="tag">Swing</li>
+                  <li class="tag">JUnit</li>
+                  <li class="tag">Jackson</li>
+                  <li class="tag">MVC</li>
+                  <li class="tag">UML</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-outline-light btn-sm fw-bold"
+                    href="https://github.com/joseph-sikowitz/adventure-game">View on GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="fw-bold mt-5 mb-3">Skills</h2>
+      <section class="text-start" aria-label="Skills">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="project-card h-100 p-3 rounded-3">
+              <h3 class="h5 fw-bold">Languages</h3>
+              <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-0">
+                <li class="tag">Python</li>
+                <li class="tag">Java</li>
+                <li class="tag">C</li>
+                <li class="tag">C++</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">Bash</li>
+                <li class="tag">LaTeX</li>
+                <li class="tag">Markdown</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="project-card h-100 p-3 rounded-3">
+              <h3 class="h5 fw-bold">Web</h3>
+              <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-0">
+                <li class="tag">React</li>
+                <li class="tag">Svelte</li>
+                <li class="tag">SvelteKit</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">Express</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">Bootstrap</li>
+                <li class="tag">Tailwind CSS</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="project-card h-100 p-3 rounded-3">
+              <h3 class="h5 fw-bold">Data &amp; Scientific Computing</h3>
+              <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-0">
+                <li class="tag">NumPy</li>
+                <li class="tag">Pandas</li>
+                <li class="tag">SciPy</li>
+                <li class="tag">Matplotlib</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="project-card h-100 p-3 rounded-3">
+              <h3 class="h5 fw-bold">Tools &amp; Systems</h3>
+              <ul class="tag-list list-unstyled d-flex flex-wrap gap-1 mb-0">
+                <li class="tag">Git</li>
+                <li class="tag">GitHub</li>
+                <li class="tag">Bitbucket</li>
+                <li class="tag">Docker</li>
+                <li class="tag">Podman</li>
+                <li class="tag">Unix/Linux</li>
+                <li class="tag">GDB</li>
+                <li class="tag">JUnit</li>
+                <li class="tag">Jest</li>
+                <li class="tag">VS Code</li>
+                <li class="tag">IntelliJ</li>
+                <li class="tag">PyCharm</li>
+                <li class="tag">Vim</li>
+                <li class="tag">UML</li>
+                <li class="tag">Claude Code</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <h2 class="fw-bold mt-5 mb-3">Coursework</h2>
+      <section class="text-start" aria-label="Coursework">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="project-card p-3 rounded-3">
+              <h3 class="h5 fw-bold mb-1">Northeastern University</h3>
+              <p class="small text-white-50 mb-2">MS in Computer Science &middot; Aug 2025 &ndash; Present</p>
+              <ul class="course-list mb-0">
+                <li>Algorithms</li>
+                <li>Object-Oriented Design</li>
+                <li>Data Structures, Algorithms and their Applications within Computer Systems</li>
+                <li>Web Development</li>
+                <li>Master&rsquo;s Research</li>
+                <li>Computer Systems <span class="text-white-50 small">(in progress)</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -104,7 +296,7 @@
     </div>
 
     <footer
-      class="mt-auto text-white rounded-4 bg-body-extra-clean bg-opacity-25 border-3 blur d-flex flex-row justify-content-between mb-2">
+      class="mt-auto text-white rounded-4 bg-body-extra-clean bg-opacity-25 border-3 blur d-flex flex-row justify-content-between mb-2 d-print-none">
       <button type="button" id="background-previous"
         class="lead mb-0 btn btn-lg btn-outline-dark fw-bold border-white text-white bg-opacity-25 border-0 flash"
         data-bs-toggle="tooltip" data-bs-placement="top" title="Previous Image">
@@ -156,6 +348,8 @@
   </script>
   <!--My JS script-->
   <script type="module" src="./scripts/main.js"></script>
+  <!--Portfolio-specific JS (PDF export)-->
+  <script type="module" src="./scripts/portfolio.js"></script>
 </body>
 
 </html>
